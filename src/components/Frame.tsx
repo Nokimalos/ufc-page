@@ -1,4 +1,5 @@
 import { credits, CREDIT_NOTE } from "../data/credits";
+import { Logo } from "./Logo";
 
 const CALENDRIER = "https://www.ufc.com/events";
 const FIGHT_PASS = "https://ufcfightpass.com";
@@ -15,8 +16,8 @@ function LienExterne({ href, className, children }: { href: string; className: s
 export function Nav() {
   return (
     <header className="nav">
-      <a className="wordmark" href="#combats" aria-label="UFC, retour au face-à-face">
-        UFC
+      <a className="wordmark" href="#combats" aria-label="Face à face, retour au premier écran">
+        <Logo decoratif />
       </a>
       <nav className="nav-liens" aria-label="Sections">
         <a href="#combats">Combats</a>
@@ -61,7 +62,7 @@ export function Footer() {
     <footer className="pied">
       <div className="pied-haut">
         <div>
-          <p className="wordmark">UFC</p>
+          <Logo className="wordmark" />
           <p className="pied-mention">
             Concept non officiel, réalisé à titre de démonstration. Sans lien avec l’UFC, Zuffa ou TKO Group Holdings. UFC est une
             marque déposée de Zuffa, LLC.

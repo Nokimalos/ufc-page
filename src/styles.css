@@ -127,13 +127,9 @@ sup { font-size: 0.62em; line-height: 0; vertical-align: 0.42em; }
   gap: 40px;
   padding: 20px var(--marge);
 }
-.wordmark {
-  font-family: var(--cond);
-  font-weight: 900;
-  font-size: 40px;
-  line-height: 1;
-  letter-spacing: -0.01em;
-}
+/* The "Face à face" mark (design/logo): sized by its height, like the skill's integration rule says. */
+.wordmark { display: inline-flex; align-items: center; min-height: 44px; }
+.wordmark svg, svg.wordmark { display: block; height: 34px; width: auto; }
 .nav-liens { display: flex; gap: 28px; margin-left: auto; font-size: 15px; font-weight: 600; }
 .nav-liens a { color: var(--gris-sur-noir); transition: color 120ms ease; }
 .nav-liens a:hover { color: var(--blanc); }
@@ -488,7 +484,7 @@ sup { font-size: 0.62em; line-height: 0; vertical-align: 0.42em; }
 /* ---------- Footer ---------- */
 .pied { padding: 64px var(--marge) 48px; background: var(--noir); color: var(--gris-sur-noir); font-size: 14px; }
 .pied-haut { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 48px; }
-.pied .wordmark { color: var(--blanc); }
+svg.wordmark { height: 40px; min-height: 0; }
 .pied-mention { margin-top: 14px; max-width: 46ch; }
 .credits h3 { font-size: 14px; color: var(--blanc); margin-bottom: 10px; }
 .credits ul { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 32px; }
@@ -516,7 +512,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
   .nav { gap: 12px; padding-top: 14px; }
   .nav-liens { display: none; }
   .nav .btn { margin-left: auto; min-height: 44px; padding: 0 14px; font-size: 14px; }
-  .wordmark { font-size: 34px; }
+  .wordmark svg { height: 26px; }
 
   .hero { min-height: 0; grid-template-rows: auto auto; }
   .scene { min-height: 0; }
