@@ -1,0 +1,36 @@
+name: Deploy to Vercel
+
+# The Vercel project cannot be Git-connected: this GitHub account is the login
+# connection of a different Vercel account. Production deploys run from here instead.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vercel-production
+  cancel-in-progress: true
+
+env:
+  # Identifiers, not credentials: they only say which Vercel project to deploy.
+  VERCEL_ORG_ID: team_2PM6sZI6C30XHO0GBY9vlKKb
+  VERCEL_PROJECT_ID: prj_4BwbpDxc7edpVhCGUu6awXXaRXYu
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+      - name: Deploy to production
+        run: pnpm dlx vercel@latest deploy --prod --yes --token "$VERCEL_TOKEN"
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
