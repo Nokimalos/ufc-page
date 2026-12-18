@@ -130,6 +130,7 @@ sup { font-size: 0.62em; line-height: 0; vertical-align: 0.42em; }
 /* The "Face à face" mark (design/logo): sized by its height, like the skill's integration rule says. */
 .wordmark { display: inline-flex; align-items: center; min-height: 44px; }
 .wordmark svg, svg.wordmark { display: block; height: 34px; width: auto; }
+.nav .btn { white-space: nowrap; }
 .nav-liens { display: flex; gap: 28px; margin-left: auto; font-size: 15px; font-weight: 600; }
 .nav-liens a { color: var(--gris-sur-noir); transition: color 120ms ease; }
 .nav-liens a:hover { color: var(--blanc); }
@@ -279,18 +280,18 @@ sup { font-size: 0.62em; line-height: 0; vertical-align: 0.42em; }
 /* ---------- Comparator ---------- */
 .comparateur {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 600px) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(400px, 520px) minmax(0, 1fr);
   gap: 0 40px;
   align-items: end;
 }
 .portrait { display: grid; }
-.portrait-cadre { position: relative; height: 460px; overflow: hidden; }
+.portrait-cadre { position: relative; width: 100%; aspect-ratio: 4 / 5; max-height: 440px; overflow: hidden; }
 .portrait-cadre img { position: absolute; bottom: 0; left: 50%; translate: -50% 0; height: 100%; width: auto; max-width: none; }
 .portrait figcaption { border-top: 3px solid var(--rouge); padding-top: 12px; }
 .portrait--bleu figcaption { border-top-color: var(--bleu); text-align: right; }
 .portrait-coin { display: block; font-size: 14px; font-weight: 700; color: var(--rouge); }
 .portrait--bleu .portrait-coin { color: var(--bleu); }
-.selecteur { position: relative; }
+.selecteur { position: relative; container-type: inline-size; }
 .selecteur select {
   appearance: none;
   width: 100%;
@@ -301,7 +302,7 @@ sup { font-size: 0.62em; line-height: 0; vertical-align: 0.42em; }
   border-radius: 0;
   font-family: var(--cond);
   font-weight: 900;
-  font-size: 56px;
+  font-size: min(56px, 15cqi);
   line-height: 1;
   text-transform: uppercase;
   color: var(--noir);
@@ -506,6 +507,27 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
   .fiche-evenement { font-size: 50px; }
 }
 
+/* Below 1200 px a portrait beside the measure column would drop under 260 px wide:
+   portraits share the first row, the measures take the full width under them. */
+@media (max-width: 1199px) {
+  .comparateur { grid-template-columns: 1fr 1fr; gap: 0 24px; }
+  .releve { grid-column: 1 / -1; grid-row: 2; margin-top: 40px; }
+}
+
+/* Below 1000 px the horizontal scale has no room for its labels: the mirrored list takes over,
+   and two-column sections stack. */
+@media (max-width: 1000px) {
+  .nav-liens { display: none; }
+  .nav .btn { margin-left: auto; }
+  .hero-pied { grid-template-columns: 1fr; gap: 0; }
+  .hero-pied h1 { padding-bottom: 14px; }
+  .octogone { grid-template-columns: 1fr; gap: 48px; }
+  .plan { max-width: 560px; margin: 0 auto; }
+  .balance { display: none; }
+  .miroir { display: block; position: relative; margin-bottom: 40px; }
+  .detail { grid-template-columns: 1fr; gap: 24px; }
+}
+
 @media (max-width: 760px) {
   .resultat-vainqueur { white-space: normal; }
   body { font-size: 16px; }
@@ -535,8 +557,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
 
   .comparateur { grid-template-columns: 1fr 1fr; gap: 0 12px; }
   .releve { --graduation: 4px; }
-  .portrait-cadre { height: 220px; }
-  .selecteur select { font-size: 30px; padding-right: 26px; }
+  .portrait-cadre { max-height: 240px; }
+  .selecteur select { font-size: min(30px, 15cqi); padding-right: 26px; }
   .portrait--bleu .selecteur select { padding: 2px 0 0 26px; }
   .selecteur::after { width: 10px; height: 10px; border-width: 0 2px 2px 0; }
   .releve { grid-column: 1 / -1; grid-row: 2; margin-top: 32px; }
