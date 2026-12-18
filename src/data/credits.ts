@@ -7,7 +7,7 @@ export interface Credit {
 
 /** Every photo on the page comes from Wikimedia Commons; the licences require this attribution. */
 export const credits: readonly Credit[] = [
-  { sujet: "José Aldo", auteur: "Andrius Petrucenia", licence: "CC BY-SA 2.0", source: "https://commons.wikimedia.org/wiki/File:Jos%C3%A9_Aldo,_UFC_189_World_Tour_London.jpg" },
+  { sujet: "José Aldo", auteur: "Andrius Petrucenia, recadrage UCinternational", licence: "CC BY-SA 2.0", source: "https://commons.wikimedia.org/wiki/File:Jos%C3%A9_Aldo,_UFC_189_World_Tour_London.jpg" },
   { sujet: "Conor McGregor", auteur: "Andrius Petrucenia", licence: "CC BY-SA 2.0", source: "https://commons.wikimedia.org/wiki/File:Conor_McGregor_2015.jpg" },
   { sujet: "Khabib Nurmagomedov", auteur: "Airotcivss", licence: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Khabib_nurmagomedov_interview_2022_ufc_hall_of_fame.jpg" },
   { sujet: "Islam Makhachev", auteur: "Новости ННТ", licence: "CC BY 3.0", source: "https://commons.wikimedia.org/wiki/File:Islam_Makhachev_2022_UFC_belt.png" },
