@@ -69,6 +69,7 @@ body {
   font-family: var(--sans);
   font-size: 17px;
   line-height: 1.5;
+  font-synthesis: none;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -94,13 +95,10 @@ sup { font-size: 0.62em; line-height: 0; vertical-align: 0.42em; }
   cursor: pointer;
   transition: background-color 120ms ease, color 120ms ease, scale 120ms ease-out;
 }
-.btn:active { scale: 0.97; }
+.btn:active { scale: 0.96; }
 .btn--rouge { background: var(--rouge); color: var(--blanc); }
-.btn--rouge:hover { background: #b30808; }
 .btn--blanc { background: var(--blanc); color: var(--noir); }
-.btn--blanc:hover { background: #e8e8ea; }
 .btn--noir { background: var(--noir); color: var(--blanc); }
-.btn--noir:hover { background: #1f1f23; }
 
 /* Graduated axis: one tick per 8 px, a long one every five. */
 .axe {
@@ -128,6 +126,9 @@ sup { font-size: 0.62em; line-height: 0; vertical-align: 0.42em; }
   padding: 20px var(--marge);
 }
 .wordmark {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   font-family: var(--cond);
   font-weight: 900;
   font-size: 40px;
@@ -135,8 +136,7 @@ sup { font-size: 0.62em; line-height: 0; vertical-align: 0.42em; }
   letter-spacing: -0.01em;
 }
 .nav-liens { display: flex; gap: 28px; margin-left: auto; font-size: 15px; font-weight: 600; }
-.nav-liens a { color: var(--gris-sur-noir); transition: color 120ms ease; }
-.nav-liens a:hover { color: var(--blanc); }
+.nav-liens a { display: inline-flex; align-items: center; min-height: 44px; color: var(--gris-sur-noir); transition: color 120ms ease; }
 
 /* ---------- Hero: the face-off ---------- */
 .hero {
@@ -148,6 +148,7 @@ sup { font-size: 0.62em; line-height: 0; vertical-align: 0.42em; }
   background: var(--noir);
 }
 .scene { position: relative; min-height: 640px; }
+.scene:focus-visible { outline: 2px solid var(--blanc); outline-offset: -6px; }
 .plateau { position: absolute; inset: 0; }
 .coin { position: absolute; inset: 0 50% 0 0; }
 .coin--bleu { inset: 0 0 0 50%; }
@@ -252,7 +253,6 @@ sup { font-size: 0.62em; line-height: 0; vertical-align: 0.42em; }
 .onglet[aria-selected="true"] { color: var(--blanc); }
 .onglet-indicateur { position: absolute; inset: 0 0 auto; height: 3px; z-index: 1; background: linear-gradient(to right, var(--rouge) 50%, var(--bleu) 50%); }
 .onglet:focus-visible { outline: 2px solid var(--blanc); outline-offset: 6px; }
-.onglet:hover { color: var(--blanc); }
 .onglet-evenement { font-family: var(--cond); font-weight: 850; font-size: 30px; line-height: 1; }
 .onglet-noms { font-size: 15px; font-weight: 600; }
 .onglet-date { font-size: 14px; color: var(--gris-sur-noir); }
@@ -277,7 +277,7 @@ sup { font-size: 0.62em; line-height: 0; vertical-align: 0.42em; }
   letter-spacing: -0.005em;
   text-wrap: balance;
 }
-.tete p { max-width: 42ch; color: var(--gris-sur-blanc); }
+.tete p { max-width: 42ch; color: var(--gris-sur-blanc); text-wrap: pretty; }
 .section--noir .tete p { color: var(--gris-sur-noir); }
 
 /* ---------- Comparator ---------- */
@@ -327,7 +327,6 @@ sup { font-size: 0.62em; line-height: 0; vertical-align: 0.42em; }
 }
 .portrait--bleu .selecteur::after { right: auto; left: 6px; }
 .selecteur select:focus-visible { outline: 2px solid var(--noir); outline-offset: 4px; }
-.selecteur select:hover { color: #2b2b30; }
 
 .releve { position: relative; align-self: end; padding-bottom: 6px; }
 .releve .axe { top: 0; bottom: 0; color: var(--noir); opacity: 0.85; }
@@ -411,7 +410,7 @@ sup { font-size: 0.62em; line-height: 0; vertical-align: 0.42em; }
 .fait dd { font-size: 19px; font-weight: 600; line-height: 1.35; }
 .fait dd small { display: block; font-size: 15px; font-weight: 500; color: var(--gris-sur-noir); margin-top: 2px; }
 .octogone .h2 { margin-bottom: 20px; }
-.octogone .chapeau { color: var(--gris-sur-noir); max-width: 46ch; }
+.octogone .chapeau { color: var(--gris-sur-noir); max-width: 46ch; text-wrap: pretty; }
 
 /* ---------- Weight classes ---------- */
 /* The needle rail is full width and slides by transform: clip what it carries past the scale's end. */
@@ -446,7 +445,7 @@ sup { font-size: 0.62em; line-height: 0; vertical-align: 0.42em; }
 .categorie--h::after { margin-top: 4px; }
 .categorie-nom { font-size: 15px; font-weight: 650; white-space: nowrap; }
 .categorie-poids { font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.categorie:hover, .categorie[aria-pressed="true"] { color: var(--noir); }
+.categorie[aria-pressed="true"] { color: var(--noir); }
 .categorie[aria-pressed="true"] .categorie-nom { color: var(--rouge); }
 .aiguille-rail { position: absolute; inset: 0; pointer-events: none; transition: transform 300ms var(--glisse); }
 .aiguille { position: absolute; left: 0; top: 104px; height: 42px; width: 4px; translate: -2px 0; background: var(--rouge); }
@@ -462,7 +461,7 @@ sup { font-size: 0.62em; line-height: 0; vertical-align: 0.42em; }
   border-top: 1px solid var(--filet-sur-blanc);
 }
 .detail-nom { font-family: var(--cond); font-weight: 900; font-size: 88px; line-height: 0.88; }
-.detail-limite { text-wrap: pretty; margin-top: 12px; font-size: 19px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.detail-limite { text-wrap: pretty; margin-top: 12px; font-size: 19px; font-weight: 600; }
 .detail-limite span { color: var(--gris-sur-blanc); font-weight: 500; }
 .detail h3 { font-size: 14px; font-weight: 600; color: var(--gris-sur-blanc); margin-bottom: 12px; }
 .champions { min-height: 112px; align-content: start; list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
@@ -482,25 +481,34 @@ sup { font-size: 0.62em; line-height: 0; vertical-align: 0.42em; }
   gap: 24px 48px;
   margin-top: 48px;
 }
-.appel p { font-size: 19px; max-width: 34ch; }
+.appel p { font-size: 19px; max-width: 34ch; text-wrap: pretty; }
 .appel-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
 /* ---------- Footer ---------- */
 .pied { padding: 64px var(--marge) 48px; background: var(--noir); color: var(--gris-sur-noir); font-size: 14px; }
 .pied-haut { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 48px; }
 .pied .wordmark { color: var(--blanc); }
-.pied-mention { margin-top: 14px; max-width: 46ch; }
+.pied-mention { margin-top: 14px; max-width: 46ch; text-wrap: pretty; }
 .credits h3 { font-size: 14px; color: var(--blanc); margin-bottom: 10px; }
 .credits ul { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 32px; }
-.credits li { break-inside: avoid; padding: 3px 0; }
-.credits a { text-decoration: underline; text-decoration-color: #55555b; text-underline-offset: 3px; }
-.credits a:hover { color: var(--blanc); }
+.credits li { break-inside: avoid; }
+.credits a { display: inline-block; padding-block: 12px; text-decoration: underline; text-decoration-color: #55555b; text-underline-offset: 3px; }
 .credits-note { margin-top: 10px; }
 .evitement { position: absolute; left: 16px; top: -80px; z-index: 50; padding: 12px 16px; background: var(--blanc); color: var(--noir); font-weight: 700; }
 .evitement:focus { top: 16px; }
 a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 .section--rouge a.btn:focus-visible { outline-color: var(--blanc); }
-::selection { background: var(--rouge); color: var(--blanc); }
+@media (hover: hover) and (pointer: fine) {
+  .btn--rouge:hover { background: #b30808; }
+  .btn--blanc:hover { background: #e8e8ea; }
+  .btn--noir:hover { background: #1f1f23; }
+  .nav-liens a:hover, .onglet:hover, .credits a:hover { color: var(--blanc); }
+  .selecteur select:hover { color: #2b2b30; }
+  .categorie:hover { color: var(--noir); }
+}
+
+/* Touch: no double-tap zoom delay on controls. */
+a, button, select { touch-action: manipulation; }
 
 /* ---------- Mobile ---------- */
 /* Short laptop screens: the country row gives way so the names keep their size. */
@@ -540,7 +548,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
   .comparateur { grid-template-columns: 1fr 1fr; gap: 0 12px; }
   .releve { --graduation: 4px; }
   .portrait-cadre { height: 220px; }
-  .selecteur select { font-size: 30px; padding-right: 26px; }
+  .selecteur select { min-height: 44px; font-size: 30px; padding-right: 26px; }
   .portrait--bleu .selecteur select { padding: 2px 0 0 26px; }
   .selecteur::after { width: 10px; height: 10px; border-width: 0 2px 2px 0; }
   .releve { grid-column: 1 / -1; grid-row: 2; margin-top: 32px; }

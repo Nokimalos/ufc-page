@@ -41,7 +41,7 @@ export function Octagon() {
           className="plan"
           viewBox="0 0 600 600"
           role="img"
-          aria-label="Plan de l’Octogone vu du dessus : 9,14 mètres d’un sommet à l’autre, coin rouge et coin bleu face à face."
+          aria-label="Plan de l’Octogone vu du dessus : 9,14 mètres d’un sommet à l’autre, coin rouge et coin bleu face à face."
         >
           <path d={octogone(CX, CY, RAYON_REDUIT)} fill="none" stroke="#9a9aa0" strokeWidth="1" strokeDasharray="4 6" />
           <path d={octogone(CX, CY, RAYON)} fill="none" stroke="#fff" strokeOpacity="0.18" strokeWidth="2" />
@@ -90,7 +90,7 @@ export function Octagon() {
             Huit côtés, 9,14{NBSP}mètres
           </h2>
           <p className="chapeau">
-            Huit côtés plutôt que quatre : des angles plus ouverts, et un grillage à la place des cordes. Deux coins seulement portent
+            Huit côtés plutôt que quatre : des angles plus ouverts, et un grillage à la place des cordes. Deux coins seulement portent
             une couleur, face à face.
           </p>
           <dl className="faits">

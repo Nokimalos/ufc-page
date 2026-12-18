@@ -1,34 +1,11 @@
 import { useRef, useState, type CSSProperties } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { fighters, roster, type Fighter, type FighterId } from "../data/fighters";
+import { fighters, roster, type FighterId } from "../data/fighters";
+import { verdict } from "../data/verdict";
 import { EASE_ENTREE, EASE_SORTIE, useLargeur, useLongueurCss } from "../hooks";
 
 type Cote = "rouge" | "bleu";
 const NBSP = "\u00a0";
-
-const elide = (mot: string): string => (/^[AEIOUÉÈ]/i.test(mot) ? `qu’${mot}` : `que ${mot}`);
-
-/** One plain sentence that says who has the edge, the way a commentator would. */
-export function verdict(r: Fighter, b: Fighter): string {
-  const dt = r.taille - b.taille;
-  const da = r.allonge - b.allonge;
-  const grand = (f: Fighter) => (f.genre === "f" ? "plus grande" : "plus grand");
-  if (dt === 0 && da === 0) return "Mêmes mesures : tout se jouera ailleurs.";
-  if (dt === 0) {
-    const [x, y] = da > 0 ? [r, b] : [b, r];
-    return `Même taille, mais ${x.nom} a ${Math.abs(da)}${NBSP}cm d’allonge de plus ${elide(y.nom)}.`;
-  }
-  if (da === 0) {
-    const [x, y] = dt > 0 ? [r, b] : [b, r];
-    return `Même allonge, mais ${x.nom} est ${grand(x)} ${elide(y.nom)} de ${Math.abs(dt)}${NBSP}cm.`;
-  }
-  if (Math.sign(dt) === Math.sign(da)) {
-    const x = dt > 0 ? r : b;
-    return `${x.nom} a l’avantage partout : ${Math.abs(dt)}${NBSP}cm de taille et ${Math.abs(da)}${NBSP}cm d’allonge en plus.`;
-  }
-  const [x, y] = dt > 0 ? [r, b] : [b, r];
-  return `${x.nom} est ${grand(x)} de ${Math.abs(dt)}${NBSP}cm, mais ${y.nom} a ${Math.abs(da)}${NBSP}cm d’allonge de plus.`;
-}
 
 interface PortraitProps {
   cote: Cote;
@@ -51,9 +28,15 @@ function Portrait({ cote, id, autre, onChange, reduce }: PortraitProps) {
             src={fighter.photo}
             alt=""
             draggable={false}
-            initial={reduce ? { opacity: 0 } : { opacity: 0, x: `${s * 8}%` }}
-            animate={{ opacity: 1, x: "0%", transition: { duration: reduce ? 0.2 : 0.42, ease: EASE_ENTREE, delay: 0.05 } }}
-            exit={reduce ? { opacity: 0, transition: { duration: 0.12 } } : { opacity: 0, x: `${s * 8}%`, transition: { duration: 0.18, ease: EASE_SORTIE } }}
+            loading="lazy"
+            decoding="async"
+            initial={reduce ? { opacity: 0 } : { opacity: 0, transform: `translateX(${s * 8}%)` }}
+            animate={{ opacity: 1, transform: "translateX(0%)", transition: { duration: reduce ? 0.2 : 0.42, ease: EASE_ENTREE, delay: 0.05 } }}
+            exit={
+              reduce
+                ? { opacity: 0, transition: { duration: 0.12 } }
+                : { opacity: 0, transform: `translateX(${s * 8}%)`, transition: { duration: 0.18, ease: EASE_SORTIE } }
+            }
           />
         </AnimatePresence>
       </div>
