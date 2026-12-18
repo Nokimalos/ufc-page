@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>UFC, face à face : maquettes</title>
+<link rel="stylesheet" href="maquette.css">
+<style>
+  @page { size: 1440px 900px; margin: 0; }
+  body { background: #fff; color: #000; }
+  .page { position: relative; min-height: 900px; padding: 64px 72px; break-after: page; overflow: hidden; }
+  .page--noir { background: #000; color: #fff; }
+  .titre { font-family: var(--cond); font-weight: 900; font-size: 168px; line-height: .84; letter-spacing: -.01em; }
+  .titre span { display: block; }
+  .rouge { color: var(--rouge); }
+  .bleu { color: var(--bleu-sur-noir); }
+  .sous { margin-top: 28px; font-size: 21px; max-width: 52ch; color: var(--gris-sur-noir); }
+  .pied-page { position: absolute; left: 72px; right: 72px; bottom: 48px; display: flex; justify-content: space-between; font-size: 14px; color: var(--gris-sur-noir); }
+  h2.h { font-family: var(--cond); font-weight: 900; font-size: 72px; line-height: .9; margin-bottom: 32px; }
+  .contrainte { font-family: var(--cond); font-weight: 800; font-size: 54px; line-height: 1; max-width: 22em; text-wrap: balance; }
+  .deux { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; margin-top: 48px; }
+  .bloc h3 { font-size: 14px; font-weight: 700; color: var(--gris-sur-blanc); margin-bottom: 10px; }
+  .bloc p, .bloc li { font-size: 17px; }
+  .bloc ul { margin: 0; padding-left: 18px; }
+  .encres { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+  .encre { border: 1px solid var(--filet-sur-blanc); }
+  .encre div { height: 200px; display: flex; align-items: end; padding: 14px; font-family: var(--cond); font-weight: 900; font-size: 44px; line-height: .9; }
+  .encre p { padding: 12px 14px 14px; font-size: 14px; line-height: 1.4; }
+  .encre strong { display: block; font-size: 16px; }
+  .specimen { margin-top: 48px; display: grid; grid-template-columns: 7fr 5fr; gap: 56px; align-items: end; }
+  .specimen-cond { font-family: var(--cond); font-weight: 900; font-size: 150px; line-height: .8; }
+  .specimen-sans { font-size: 19px; }
+  .specimen-sans .mesure { font-size: 40px; font-weight: 650; font-variant-numeric: tabular-nums; }
+  .capture { display: block; width: 100%; height: auto; border: 1px solid var(--filet-sur-blanc); }
+  .rangee-captures { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; align-items: start; }
+  .legende { margin-top: 10px; font-size: 14px; font-weight: 600; color: var(--gris-sur-blanc); }
+  .decoupe { height: 640px; overflow: hidden; border: 1px solid var(--filet-sur-blanc); }
+  .decoupe img { width: 100%; display: block; }
+  .ecartes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 16px; }
+  .ecartes article { border-top: 3px solid #000; padding-top: 14px; }
+  .ecartes h3 { font-family: var(--cond); font-weight: 850; font-size: 34px; line-height: 1; margin-bottom: 10px; }
+  .ecartes pre { font-size: 12px; line-height: 1.25; background: #f3f3f5; padding: 12px; margin: 12px 0 0; }
+  .retenue { border-top-color: var(--rouge) !important; }
+</style>
+</head>
+<body>
+
+<section class="page page--noir">
+  <p class="wordmark">UFC</p>
+  <div style="margin-top: 150px">
+    <h1 class="titre"><span class="rouge">Face</span><span>à</span><span class="bleu">face</span></h1>
+    <p class="sous">Page d’accueil, maquettes. Concept non officiel : direction artistique, desktop 1440 px, mobile 390 px, mouvement.</p>
+  </div>
+  <p class="pied-page"><span>Décembre 2026</span><span>Photos : Wikimedia Commons, licences libres, créditées en pied de page</span></p>
+</section>
+
+<section class="page">
+  <h2 class="h">Parti pris</h2>
+  <p class="contrainte">Tout est un face-à-face mesuré, coin rouge à gauche, coin bleu à droite, et entre eux la colonne de mesures de la fiche du combat.</p>
+  <div class="deux">
+    <div class="bloc">
+      <h3>Ce qui en découle</h3>
+      <ul>
+        <li>Chaque écran se lit de part et d’autre d’un axe central gradué.</li>
+        <li>Chaque chiffre se compare à un autre : taille, allonge, poids.</li>
+        <li>Les barres partent de l’axe vers celui qui a l’avantage.</li>
+        <li>Le rouge et le bleu désignent un coin, jamais une décoration. L’or est réservé aux ceintures.</li>
+        <li>Photos détourées en noir et blanc dur : des sources différentes forment une série.</li>
+      </ul>
+    </div>
+    <div class="bloc">
+      <h3>Trois références, et ce que chacune fait de mieux</h3>
+      <ul>
+        <li>Les « tale of the tape » des retransmissions : deux combattants de face, les mesures au centre, lisibles en deux secondes.</li>
+        <li>Les affiches de combat imprimées : des noms en capitales étroites qui remplissent leur colonne.</li>
+        <li>formula1.com : des données de course mises en scène comme un spectacle, grandes et comparables.</li>
+      </ul>
+      <h3 style="margin-top: 28px">Registre</h3>
+      <p>Affirmé : une vitrine qu’on visite pour avoir envie de regarder le prochain combat. Le mouvement se concentre sur un seul geste, le face-à-face.</p>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <h2 class="h">Encres et lettres</h2>
+  <div class="encres">
+    <div class="encre"><div style="background:#000;color:#fff">Noir salle</div><p><strong>#000000</strong>Fond des sections de soir de combat. Blanc dessus : 21:1</p></div>
+    <div class="encre"><div style="background:#fff;color:#000">Blanc toile</div><p><strong>#FFFFFF</strong>Fond des sections de lecture. Gris #5F5F66 dessus : 6,33:1</p></div>
+    <div class="encre"><div style="background:#d20a0a;color:#fff">Coin rouge</div><p><strong>#D20A0A</strong>Blanc dessus : 5,54:1. Sur noir, texte en #FF4A3D (6,29:1)</p></div>
+    <div class="encre"><div style="background:#1446c4;color:#fff">Coin bleu</div><p><strong>#1446C4</strong>Blanc dessus : 7,76:1. Sur noir, texte en #3D6BFF (4,74:1)</p></div>
+    <div class="encre"><div style="background:#c9a04e;color:#000">Ceinture</div><p><strong>#C9A04E</strong>Réservé aux titres. Noir dessus : 8,62:1</p></div>
+    <div class="encre"><div style="background:#9a9aa0;color:#000">Grillage</div><p><strong>#9A9AA0</strong>Texte secondaire sur noir : 7,50:1</p></div>
+  </div>
+  <div class="specimen">
+    <div>
+      <p class="specimen-cond">NURMAGOMEDOV</p>
+      <p class="legende">Sofia Sans Extra Condensed 900 : les noms, comme sur les affiches et les ceintures des shorts.</p>
+    </div>
+    <div class="specimen-sans">
+      <p class="mesure">178 cm · 188 cm</p>
+      <p>Sofia Sans 400 à 650 pour le texte, les étiquettes et les mesures, en chiffres tabulaires. Une seule famille, deux largeurs.</p>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <h2 class="h">Desktop, 1440 px</h2>
+  <div class="rangee-captures">
+    <div><div class="decoupe"><img src="export/maquette-desktop-1440.png" alt="" style="margin-top:0"></div><p class="legende">Premier écran : le face-à-face, trois combats historiques</p></div>
+    <div><div class="decoupe"><img src="export/maquette-desktop-1440.png" alt="" style="margin-top:-31%"></div><p class="legende">Comparateur : un combattant par coin, l’avantage part de l’axe</p></div>
+    <div><div class="decoupe"><img src="export/maquette-desktop-1440.png" alt="" style="margin-top:-112%"></div><p class="legende">L’Octogone en plan coté, catégories sur une balance</p></div>
+  </div>
+</section>
+
+<section class="page">
+  <h2 class="h">Desktop, page entière</h2>
+  <img class="capture" src="export/maquette-desktop-1440.png" alt="" style="width: 14.5%; float: left; margin-right: 48px">
+  <div class="bloc" style="overflow: hidden">
+    <h3>Ordre des sections</h3>
+    <ul>
+      <li>Face-à-face (noir) : UFC 194, 229 et 294, au choix.</li>
+      <li>Comparateur (blanc) : onze légendes, taille, allonge, ceintures.</li>
+      <li>L’Octogone (noir) : plan coté et règles du combat.</li>
+      <li>Catégories (blanc) : la balance de 115 à 265 livres, champions par catégorie.</li>
+      <li>Appel final (rouge plein) : calendrier et Fight Pass, sur les sites officiels.</li>
+      <li>Pied de page : mention de concept non officiel et crédits photo.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="page">
+  <h2 class="h">Mobile, 390 px</h2>
+  <div class="rangee-captures" style="grid-template-columns: repeat(4, 1fr)">
+    <div><div class="decoupe" style="height: 620px"><img src="export/maquette-mobile-390.png" alt=""></div></div>
+    <div><div class="decoupe" style="height: 620px"><img src="export/maquette-mobile-390.png" alt="" style="margin-top:-330%"></div></div>
+    <div><div class="decoupe" style="height: 620px"><img src="export/maquette-mobile-390.png" alt="" style="margin-top:-640%"></div></div>
+    <div><div class="decoupe" style="height: 620px"><img src="export/maquette-mobile-390.png" alt="" style="margin-top:-855%"></div></div>
+  </div>
+  <p class="legende">La balance devient une échelle en miroir : hommes à gauche de l’axe, femmes à droite.</p>
+</section>
+
+<section class="page">
+  <img class="capture" src="export/storyboard.png" alt="" style="width: 62%; margin: 0 auto">
+</section>
+
+<section class="page">
+  <h2 class="h">Pistes comparées pour le premier écran</h2>
+  <div class="ecartes">
+    <article class="retenue">
+      <h3>A. Le face-à-face, retenue</h3>
+      <p>Les deux coins de part et d’autre d’un axe gradué, la fiche du combat au centre. Les combattants restent au premier plan, et le geste du mouvement en découle.</p>
+      <pre>ALDO   | MCGREGOR
+ (o_o) | (o_o)
+       |UFC 194
+ /   \ |170 · 175/   \</pre>
+    </article>
+    <article>
+      <h3>B. L’octogone vu de la rampe</h3>
+      <p>Le plan de la cage en très grand dès l’arrivée. Écartée : c’est le symbole évident du sujet, et il relègue les combattants. Gardée en schéma dans sa section.</p>
+      <pre>   ______
+  /      \
+ |  R  B  |
+  \______/</pre>
+    </article>
+    <article>
+      <h3>C. La feuille des juges</h3>
+      <p>La page comme une feuille de pointage 10-9, chaque section un round. Écartée : juste, mais froide pour un premier écran, et elle impose une numérotation qui n’informe pas.</p>
+      <pre>R1  10 | 9
+R2   9 | 10
+R3  10 | 9</pre>
+    </article>
+  </div>
+</section>
+
+</body>
+</html>

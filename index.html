@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>UFC, face à face (concept non officiel)</title>
+    <meta name="description" content="Trois face-à-face qui ont fait l’UFC, un comparateur de légendes, l’Octogone en plan et les onze catégories de poids. Concept non officiel." />
+    <meta name="theme-color" content="#000000" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/sofia-sans-extra-condensed.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/sofia-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fighters/aldo.webp" as="image" />
+    <link rel="preload" href="/fighters/mcgregor.webp" as="image" />
+    <script>
+      // The arrival sequence plays once per session; decided before first paint to avoid a flash.
+      try {
+        if (sessionStorage.getItem("face-a-face-vu")) document.documentElement.classList.add("vu");
+        sessionStorage.setItem("face-a-face-vu", "1");
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette, UFC face à face</title>
+<link rel="stylesheet" href="maquette.css">
+<style>
+  /* Storyboard states, driven by ?etat= in the URL. */
+  .coin { transition: none; }
+  [data-etat] .coin--rouge { translate: calc(var(--decalage, 0) * -1) 0; opacity: var(--opacite, 1); }
+  [data-etat] .coin--bleu { translate: var(--decalage, 0) 0; opacity: var(--opacite, 1); }
+  [data-etat] .scene .axe { clip-path: inset(0 0 calc(100% - var(--trace, 100%)) 0); }
+  [data-etat] .fiche { opacity: var(--fiche, 1); }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <a class="wordmark" href="#">UFC</a>
+  <nav class="nav-liens" aria-label="Sections">
+    <a href="#combats">Combats</a>
+    <a href="#comparateur">Comparateur</a>
+    <a href="#octogone">L’Octogone</a>
+    <a href="#categories">Catégories</a>
+  </nav>
+  <a class="btn btn--rouge" href="#">Calendrier des événements</a>
+</header>
+
+<main>
+<section class="hero" id="combats" aria-labelledby="titre-hero">
+  <div class="scene">
+    <div class="plateau">
+    <div class="coin coin--rouge">
+      <p class="coin-nom" data-fit><span>ALDO</span></p>
+      <img class="coin-photo" src="../public/fighters/aldo.webp" alt="José Aldo">
+    </div>
+    <div class="coin coin--bleu">
+      <p class="coin-nom" data-fit><span>MCGREGOR</span></p>
+      <img class="coin-photo" src="../public/fighters/mcgregor.webp" alt="Conor McGregor">
+    </div>
+    <div class="axe" aria-hidden="true"></div>
+    </div>
+    <div class="fiche">
+      <p class="fiche-evenement">UFC 194</p>
+      <p class="fiche-date">12 décembre 2015</p>
+      <p class="fiche-lieu">MGM Grand Garden Arena, Las&nbsp;Vegas</p>
+      <p class="fiche-titre">Titre des poids plumes</p>
+      <dl class="mesures">
+        <div class="mesure-ligne"><dd>170&nbsp;cm</dd><dt>Taille</dt><dd>175&nbsp;cm</dd></div>
+        <div class="mesure-ligne"><dd>178&nbsp;cm</dd><dt>Allonge</dt><dd>188&nbsp;cm</dd></div>
+        <div class="mesure-ligne"><dd>Brésil</dd><dt>Pays</dt><dd>Irlande</dd></div>
+      </dl>
+      <div class="resultat">
+        <p class="resultat-label">Résultat</p>
+        <p class="resultat-vainqueur">McGregor par KO</p>
+        <p class="resultat-temps nb">1<sup>er</sup> round, 0:13</p>
+      </div>
+    </div>
+  </div>
+  <div class="hero-pied">
+    <h1 id="titre-hero">Trois face-à-face qui ont fait l’UFC</h1>
+    <div class="onglets" role="tablist" aria-label="Combats">
+    <button class="onglet" role="tab" aria-selected="true">
+      <span class="onglet-evenement">UFC 194</span>
+      <span class="onglet-noms">Aldo – McGregor</span>
+      <span class="onglet-date">12 décembre 2015</span>
+    </button>
+    <button class="onglet" role="tab" aria-selected="false">
+      <span class="onglet-evenement">UFC 229</span>
+      <span class="onglet-noms">Nurmagomedov – McGregor</span>
+      <span class="onglet-date">6 octobre 2018</span>
+    </button>
+    <button class="onglet" role="tab" aria-selected="false">
+      <span class="onglet-evenement">UFC 294</span>
+      <span class="onglet-noms">Makhachev – Volkanovski</span>
+      <span class="onglet-date">21 octobre 2023</span>
+    </button>
+    </div>
+  </div>
+</section>
+
+<section class="section section--blanc" id="comparateur" aria-labelledby="titre-comparateur">
+  <div class="tete">
+    <h2 id="titre-comparateur">Mettez deux légendes face à face</h2>
+    <p>Choisissez un combattant par coin. La barre part de l’axe vers celui qui a l’avantage, à raison d’un centimètre par graduation.</p>
+  </div>
+  <div class="comparateur">
+    <figure class="portrait portrait--rouge">
+      <div class="portrait-cadre"><img src="../public/fighters/jones.webp" alt="Jon Jones"></div>
+      <figcaption>
+        <label class="portrait-coin" for="coin-rouge">Coin rouge</label>
+        <div class="selecteur"><select id="coin-rouge"><option>Aldo</option><option>McGregor</option><option>Nurmagomedov</option><option>Makhachev</option><option>Volkanovski</option><option>Holloway</option><option>Poirier</option><option>St-Pierre</option><option>Adesanya</option><option selected>Jones</option><option>Nunes</option></select></div>
+      </figcaption>
+    </figure>
+    <dl class="releve">
+      <div class="axe" aria-hidden="true"></div>
+      <div class="releve-ligne">
+        <div class="releve-tete"><dd>193<span class="unite">cm</span></dd><dt>Taille</dt><dd>193<span class="unite">cm</span></dd></div>
+        <div class="piste"><span class="egalite">Égalité</span></div>
+      </div>
+      <div class="releve-ligne">
+        <div class="releve-tete"><dd>215<span class="unite">cm</span></dd><dt>Allonge</dt><dd>203<span class="unite">cm</span></dd></div>
+        <div class="piste"><span class="barre barre--rouge" style="--ecart: 12"><span class="barre-valeur">+12&nbsp;cm</span></span></div>
+      </div>
+      <div class="releve-ligne">
+        <div class="releve-tete"><dd>+22<span class="unite">cm</span></dd><dt>Allonge moins taille</dt><dd>+10<span class="unite">cm</span></dd></div>
+        <div class="piste"><span class="barre barre--rouge" style="--ecart: 12"><span class="barre-valeur">+12&nbsp;cm</span></span></div>
+      </div>
+      <div class="ceintures">
+        <ul><li class="ceinture">Poids mi-lourds</li><li class="ceinture">Poids lourds</li></ul>
+        <dt>Ceintures</dt>
+        <ul><li class="ceinture">Poids moyens</li></ul>
+      </div>
+    </dl>
+    <figure class="portrait portrait--bleu">
+      <div class="portrait-cadre"><img src="../public/fighters/adesanya.webp" alt="Israel Adesanya"></div>
+      <figcaption>
+        <label class="portrait-coin" for="coin-bleu">Coin bleu</label>
+        <div class="selecteur"><select id="coin-bleu"><option>Aldo</option><option>McGregor</option><option>Nurmagomedov</option><option>Makhachev</option><option>Volkanovski</option><option>Holloway</option><option>Poirier</option><option>St-Pierre</option><option selected>Adesanya</option><option>Jones</option><option>Nunes</option></select></div>
+      </figcaption>
+    </figure>
+  </div>
+  <p class="verdict">Même taille, mais Jones a 12&nbsp;cm d’allonge de plus qu’Adesanya.</p>
+</section>
+
+<section class="section section--noir" id="octogone" aria-labelledby="titre-octogone">
+  <div class="octogone">
+    <svg class="plan" viewBox="0 0 600 600" role="img" aria-label="Plan de l’Octogone vu du dessus : 9,14 m d’un sommet à l’autre, coin rouge et coin bleu face à face.">
+      <polygon points="530,280 462.6,442.6 300,510 137.4,442.6 70,280 137.4,117.4 300,50 462.6,117.4" fill="none" stroke="#fff" stroke-width="2"/>
+      <polygon points="491.7,280 435.5,415.5 300,471.7 164.5,415.5 108.3,280 164.5,144.5 300,88.3 435.5,144.5" fill="none" stroke="#9a9aa0" stroke-width="1" stroke-dasharray="4 6"/>
+      <line x1="84" y1="280" x2="516" y2="280" stroke="#fff" stroke-width="1" stroke-dasharray="2 6"/>
+      <g fill="#fff">
+        <rect x="459.6" y="439.6" width="6" height="6"/><rect x="297" y="507" width="6" height="6"/><rect x="134.4" y="439.6" width="6" height="6"/>
+        <rect x="134.4" y="114.4" width="6" height="6"/><rect x="297" y="47" width="6" height="6"/><rect x="459.6" y="114.4" width="6" height="6"/>
+      </g>
+      <rect x="62" y="272" width="16" height="16" fill="#d20a0a"/>
+      <rect x="522" y="272" width="16" height="16" fill="#1446c4"/>
+      <text x="86" y="314" font-size="17" font-weight="600">Coin rouge</text>
+      <text x="514" y="314" font-size="17" font-weight="600" text-anchor="end">Coin bleu</text>
+      <text x="300" y="170" font-size="16" font-weight="600" text-anchor="middle" fill="#9a9aa0">7,62 m, version réduite</text>
+      <g stroke="#9a9aa0" stroke-width="1">
+        <line x1="70" y1="296" x2="70" y2="578"/><line x1="530" y1="296" x2="530" y2="578"/>
+      </g>
+      <g stroke="#fff" stroke-width="1">
+        <line x1="70" y1="566" x2="262" y2="566"/><line x1="338" y1="566" x2="530" y2="566"/>
+        <line x1="64" y1="572" x2="76" y2="560"/><line x1="524" y1="572" x2="536" y2="560"/>
+      </g>
+      <text x="300" y="572" font-size="18" font-weight="700" text-anchor="middle">9,14 m</text>
+    </svg>
+    <div>
+      <h2 class="h2" id="titre-octogone">Huit côtés, 9,14&nbsp;mètres</h2>
+      <p class="chapeau">Huit côtés plutôt que quatre : des angles plus ouverts, et un grillage à la place des cordes. Deux coins seulement portent une couleur, face à face.</p>
+      <dl class="faits">
+        <div class="fait"><dt>Diamètre</dt><dd>9,14&nbsp;m<small>7,62&nbsp;m dans la version réduite</small></dd></div>
+        <div class="fait"><dt>Grillage</dt><dd>1,75&nbsp;m au-dessus de la toile</dd></div>
+        <div class="fait"><dt>Durée</dt><dd>3 rounds de 5&nbsp;minutes<small>5 rounds pour un titre ou un combat principal</small></dd></div>
+        <div class="fait"><dt>Repos</dt><dd>1&nbsp;minute entre deux rounds</dd></div>
+        <div class="fait"><dt>Juges</dt><dd>3 juges, 10&nbsp;points par round<small>10 au vainqueur du round, 9 ou moins à l’autre</small></dd></div>
+        <div class="fait"><dt>Victoire</dt><dd>KO, soumission ou décision des juges</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="section section--blanc" id="categories" aria-labelledby="titre-categories">
+  <div class="tete">
+    <h2 id="titre-categories">Onze catégories, une balance</h2>
+    <p>La pesée a lieu la veille du combat. Pour un titre, aucune tolérance : une livre de trop, et la ceinture n’est plus en jeu pour celui qui l’a manquée.</p>
+  </div>
+  <div class="balance">
+    <span class="balance-legende" style="top:52px">Hommes</span>
+    <span class="balance-legende" style="top:226px">Femmes</span>
+    <div class="balance-graduations" aria-hidden="true"></div>
+    <div class="balance-regle" aria-hidden="true"></div>
+    <span class="balance-chiffre" style="left:6.25%">120</span>
+    <span class="balance-chiffre" style="left:18.75%">140</span>
+    <span class="balance-chiffre" style="left:31.25%">160</span>
+    <span class="balance-chiffre" style="left:43.75%">180</span>
+    <span class="balance-chiffre" style="left:56.25%">200</span>
+    <span class="balance-chiffre" style="left:68.75%">220</span>
+    <span class="balance-chiffre" style="left:81.25%">240</span>
+    <span class="balance-chiffre" style="left:93.75%">260&nbsp;lb</span>
+    <div class="aiguille" style="--lb:155" aria-hidden="true"></div>
+    <button class="categorie categorie--h" style="--lb:125"><span class="categorie-nom">Mouches</span><span class="categorie-poids">125</span></button>
+    <button class="categorie categorie--h" style="--lb:135"><span class="categorie-nom">Coqs</span><span class="categorie-poids">135</span></button>
+    <button class="categorie categorie--h" style="--lb:145"><span class="categorie-nom">Plumes</span><span class="categorie-poids">145</span></button>
+    <button class="categorie categorie--h" style="--lb:155" aria-pressed="true"><span class="categorie-nom">Légers</span><span class="categorie-poids">155</span></button>
+    <button class="categorie categorie--h" style="--lb:170"><span class="categorie-nom">Mi-moyens</span><span class="categorie-poids">170</span></button>
+    <button class="categorie categorie--h" style="--lb:185"><span class="categorie-nom">Moyens</span><span class="categorie-poids">185</span></button>
+    <button class="categorie categorie--h" style="--lb:205"><span class="categorie-nom">Mi-lourds</span><span class="categorie-poids">205</span></button>
+    <button class="categorie categorie--h" style="--lb:265"><span class="categorie-nom">Lourds</span><span class="categorie-poids">265</span></button>
+    <button class="categorie categorie--f" style="--lb:115"><span class="categorie-poids">115</span><span class="categorie-nom">Pailles</span></button>
+    <button class="categorie categorie--f" style="--lb:125"><span class="categorie-poids">125</span><span class="categorie-nom">Mouches</span></button>
+    <button class="categorie categorie--f" style="--lb:135"><span class="categorie-poids">135</span><span class="categorie-nom">Coqs</span></button>
+  </div>
+  <div class="miroir">
+    <div class="axe" aria-hidden="true"></div>
+    <div class="miroir-tete"><span>Hommes</span><span></span><span>Femmes</span></div>
+    <div class="miroir-ligne"><span></span><span class="miroir-poids">115</span><button aria-pressed="false">Pailles</button></div>
+    <div class="miroir-ligne"><button aria-pressed="false">Mouches</button><span class="miroir-poids">125</span><button aria-pressed="false">Mouches</button></div>
+    <div class="miroir-ligne"><button aria-pressed="false">Coqs</button><span class="miroir-poids">135</span><button aria-pressed="false">Coqs</button></div>
+    <div class="miroir-ligne"><button aria-pressed="false">Plumes</button><span class="miroir-poids">145</span><span></span></div>
+    <div class="miroir-ligne miroir-ligne--active"><button aria-pressed="true">Légers</button><span class="miroir-poids">155</span><span></span></div>
+    <div class="miroir-ligne"><button aria-pressed="false">Mi-moyens</button><span class="miroir-poids">170</span><span></span></div>
+    <div class="miroir-ligne"><button aria-pressed="false">Moyens</button><span class="miroir-poids">185</span><span></span></div>
+    <div class="miroir-ligne"><button aria-pressed="false">Mi-lourds</button><span class="miroir-poids">205</span><span></span></div>
+    <div class="miroir-ligne"><button aria-pressed="false">Lourds</button><span class="miroir-poids">265</span><span></span></div>
+  </div>
+  <div class="detail">
+    <div>
+      <p class="detail-nom">Poids légers</p>
+      <p class="detail-limite mesure">De 146 à 155&nbsp;lb <span>soit 70,3&nbsp;kg au plus</span></p>
+    </div>
+    <div>
+      <h3>Parmi celles et ceux qui y ont tenu la ceinture</h3>
+      <ul class="champions">
+        <li class="champion"><img src="../public/fighters/khabib.webp" alt="">Khabib Nurmagomedov</li>
+        <li class="champion"><img src="../public/fighters/mcgregor.webp" alt="">Conor McGregor</li>
+        <li class="champion"><img src="../public/fighters/makhachev.webp" alt="">Islam Makhachev</li>
+        <li class="champion champion--sans-photo">Ilia Topuria</li>
+        <li class="champion"><img src="../public/fighters/poirier.webp" alt="">Dustin Poirier <small>intérim</small></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section section--rouge" aria-labelledby="titre-appel">
+  <div class="appel">
+    <h2 class="h2" id="titre-appel">Les mesures sont prises.<br>Il manque le combat.</h2>
+    <div class="appel-bas">
+      <p>Prochaines cartes, horaires et billetterie : tout est sur le site officiel de l’UFC.</p>
+      <div class="appel-actions">
+        <a class="btn btn--blanc" href="#">Voir le calendrier</a>
+        <a class="btn btn--noir" href="#">Regarder sur UFC Fight Pass</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="pied">
+  <div class="pied-haut">
+    <div>
+      <p class="wordmark">UFC</p>
+      <p class="pied-mention">Concept non officiel, réalisé à titre de démonstration. Sans lien avec l’UFC, Zuffa ou TKO Group Holdings. UFC est une marque déposée de Zuffa, LLC.</p>
+    </div>
+    <div class="credits">
+      <h3>Photos, Wikimedia Commons</h3>
+      <ul>
+        <li><a href="#">José Aldo, Conor McGregor</a> : Andrius Petrucenia, CC BY-SA 2.0</li>
+        <li><a href="#">Khabib Nurmagomedov</a> : Airotcivss, CC BY-SA 4.0</li>
+        <li><a href="#">Islam Makhachev</a> : Новости ННТ, CC BY 3.0</li>
+        <li><a href="#">Alexander Volkanovski</a> : MMAnytt, CC BY 3.0</li>
+        <li><a href="#">Israel Adesanya</a> : MMAnytt, CC BY 3.0</li>
+        <li><a href="#">Amanda Nunes</a> : MMAnytt, CC BY 3.0</li>
+        <li><a href="#">Jon Jones</a> : Vengo Films, CC BY 3.0</li>
+        <li><a href="#">Georges St-Pierre</a> : Ryan Mallard, CC BY-SA 2.0</li>
+        <li><a href="#">Dustin Poirier</a> : Poatanfan24, CC BY-SA 4.0</li>
+        <li><a href="#">Max Holloway</a> : U.S. Joint Chiefs of Staff, domaine public</li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Fit each fighter name to its half of the stage, the way a poster sets names to the column width.
+  function fit() {
+    document.querySelectorAll("[data-fit]").forEach((el) => {
+      el.style.fontSize = "100px";
+      const span = el.firstElementChild;
+      el.style.fontSize = Math.min(250, (100 * el.clientWidth) / span.offsetWidth) + "px";
+    });
+  }
+  document.fonts.ready.then(fit);
+  addEventListener("resize", fit);
+
+  const etat = new URLSearchParams(location.search).get("etat");
+  const etats = {
+    "intro-0": { "--trace": "0%", "--decalage": "18vw", "--opacite": "0", "--fiche": "0" },
+    "intro-1": { "--trace": "100%", "--decalage": "14vw", "--opacite": "0.25", "--fiche": "0" },
+    "intro-2": { "--trace": "100%", "--decalage": "3vw", "--opacite": "0.9", "--fiche": "0.6" },
+    "intro-3": { "--trace": "100%", "--decalage": "0vw", "--opacite": "1", "--fiche": "1" },
+    "sortie": { "--decalage": "7vw", "--opacite": "0.15" },
+  };
+  if (etat && etats[etat]) {
+    document.body.dataset.etat = etat;
+    Object.entries(etats[etat]).forEach(([k, v]) => document.body.style.setProperty(k, v));
+  }
+  const combat = new URLSearchParams(location.search).get("combat");
+  if (combat === "229") {
+    const [r, b] = document.querySelectorAll(".coin");
+    r.querySelector(".coin-nom span").textContent = "NURMAGOMEDOV"; fit();
+    r.querySelector("img").src = "../public/fighters/khabib.webp";
+    document.querySelector(".fiche-evenement").textContent = "UFC 229";
+    document.querySelector(".fiche-date").textContent = "6 octobre 2018";
+    document.querySelector(".fiche-lieu").innerHTML = "T-Mobile Arena, Las&nbsp;Vegas";
+    document.querySelector(".fiche-titre").textContent = "Titre des poids légers";
+    const dd = document.querySelectorAll(".mesures dd");
+    dd[0].innerHTML = "178&nbsp;cm"; dd[2].innerHTML = "178&nbsp;cm"; dd[4].textContent = "Russie";
+    document.querySelector(".resultat-vainqueur").textContent = "Nurmagomedov par soumission";
+    document.querySelector(".resultat-temps").innerHTML = "4<sup>e</sup> round, 3:03";
+    document.querySelectorAll(".onglet").forEach((o, i) => o.setAttribute("aria-selected", String(i === 1)));
+  }
+</script>
+</body>
+</html>
