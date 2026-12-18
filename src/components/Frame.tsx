@@ -41,7 +41,7 @@ export function FinalCall() {
           Il manque le combat.
         </h2>
         <div className="appel-bas">
-          <p>Prochaines cartes, horaires et billetterie : tout est sur le site officiel de l’UFC.</p>
+          <p>Prochaines cartes, horaires et billetterie : tout est sur le site officiel de l’UFC.</p>
           <div className="appel-actions">
             <LienExterne className="btn btn--blanc" href={CALENDRIER}>
               Voir le calendrier
@@ -74,9 +74,8 @@ export function Footer() {
               <li key={c.sujet}>
                 <a href={c.source} target="_blank" rel="noopener noreferrer">
                   {c.sujet}
-                </a>
-                {"\u00a0: "}
-                {c.auteur}, {c.licence}
+                </a>{" "}
+                : {c.auteur}, {c.licence}
               </li>
             ))}
           </ul>

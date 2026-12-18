@@ -30,7 +30,7 @@ function Detail({ division }: { division: Division }) {
             <li key={c.nom} className={`champion${c.photo ? "" : " champion--sans-photo"}`}>
               {c.photo && (
                 <span className="champion-photo">
-                  <img src={fighters[c.photo].photo} alt="" loading="lazy" decoding="async" />
+                  <img src={fighters[c.photo].photo} alt="" />
                 </span>
               )}
               {c.nom}
@@ -77,7 +77,7 @@ export function WeightScale() {
       <div className="tete">
         <h2 id="titre-categories">Onze catégories, une balance</h2>
         <p>
-          La pesée a lieu la veille du combat. Pour un titre, aucune tolérance : une livre de trop, et la ceinture n’est plus en jeu
+          La pesée a lieu la veille du combat. Pour un titre, aucune tolérance : une livre de trop, et la ceinture n’est plus en jeu
           pour celui qui l’a manquée.
         </p>
       </div>

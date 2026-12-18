@@ -21,10 +21,10 @@ function variantesCoin(cote: Cote, reduce: boolean): Variants {
   }
   const s = sens(cote);
   return {
-    intro: { transform: `translateX(${s * 45}%)`, opacity: 0 },
-    entree: { transform: `translateX(${s * 12}%)`, opacity: 0 },
-    centre: { transform: "translateX(0%)", opacity: 1 },
-    sortie: { transform: `translateX(${s * 12}%)`, opacity: 0, transition: { duration: 0.2, ease: EASE_SORTIE } },
+    intro: { x: `${s * 45}%`, opacity: 0 },
+    entree: { x: `${s * 12}%`, opacity: 0 },
+    centre: { x: "0%", opacity: 1 },
+    sortie: { x: `${s * 12}%`, opacity: 0, transition: { duration: 0.2, ease: EASE_SORTIE } },
   };
 }
 
@@ -200,23 +200,13 @@ export function FaceOff() {
   const reculRouge = useTransform(scrollYProgress, [0, 1], ["0vw", "-9vw"]);
   const reculBleu = useTransform(scrollYProgress, [0, 1], ["0vw", "9vw"]);
 
-  // Warm the other fights' photos once the first screen has loaded, so a switch never shows an empty corner.
   useEffect(() => {
-    const precharger = () => {
-      for (const f of fights) {
-        for (const id of [f.rouge, f.bleu]) {
-          const img = new Image();
-          img.src = fighters[id].photo;
-        }
+    for (const f of fights) {
+      for (const id of [f.rouge, f.bleu]) {
+        const img = new Image();
+        img.src = fighters[id].photo;
       }
-    };
-    // Safari has no requestIdleCallback; the DOM typings declare it anyway.
-    if (typeof window.requestIdleCallback === "function") {
-      const id = window.requestIdleCallback(precharger, { timeout: 2500 });
-      return () => window.cancelIdleCallback(id);
     }
-    const t = window.setTimeout(precharger, 1200);
-    return () => window.clearTimeout(t);
   }, []);
 
   if (!fight) return null;
@@ -229,7 +219,7 @@ export function FaceOff() {
 
   return (
     <section ref={heroRef} className="hero" id="combats" aria-labelledby="titre-hero">
-      <div className="scene" role="tabpanel" id="combat-panneau" aria-labelledby={`onglet-${fight.id}`} tabIndex={0}>
+      <div className="scene" role="tabpanel" id="combat-panneau" aria-labelledby={`onglet-${fight.id}`}>
         <div className="plateau">
           {COTES.map((cote) => (
             <motion.div
