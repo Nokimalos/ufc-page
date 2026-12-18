@@ -20,7 +20,7 @@
 </style>
 </head>
 <body>
-  <h1>Mouvement : le face-à-face</h1>
+  <h1>Mouvement : le face-à-face</h1>
   <p class="intro">Quand le combat change, les deux coins reculent chacun vers leur bord puis reviennent front contre front, comme deux combattants que l’arbitre sépare puis remet face à face. Tout le reste de la page ne bouge que sous la main du visiteur.</p>
 
   <h2>Arrivée, une fois par session</h2>
@@ -33,7 +33,7 @@
   </div>
 
   <h2>Changement de combat, au clic</h2>
-  <p class="regle">Sortie 200 ms vers les bords, entrée 560 ms depuis les bords, chevauchées : le clic répond tout de suite. Les chiffres de la fiche changent sans glisser.</p>
+  <p class="regle">Sortie 200 ms vers les bords, entrée 560 ms depuis les bords, chevauchées : le clic répond tout de suite. Les chiffres de la fiche changent sans glisser.</p>
   <div class="rangee rangee--3">
     <div><div class="cadre"><iframe src="maquette.html" tabindex="-1"></iframe></div><p class="temps"><span>clic sur UFC 229</span><span>état de départ</span></p></div>
     <div><div class="cadre"><iframe src="maquette.html?etat=sortie" tabindex="-1"></iframe></div><p class="temps"><span>200 ms</span><span>les coins sont séparés</span></p></div>
@@ -41,7 +41,7 @@
   </div>
 
   <h2>Ailleurs dans la page</h2>
-  <p class="regle">Comparateur : les barres s’allongent ou rétrécissent depuis l’axe en 420 ms (cubic-bezier(0.65, 0, 0.35, 1)) quand on change de combattant. Balance : l’aiguille rouge glisse jusqu’à la catégorie choisie en 300 ms. Plan de l’Octogone : il se trace à mesure qu’on fait défiler, au rythme exact du défilement. Survol, focus, appui : 120 ms. Animations réduites : aucun déplacement, seulement des fondus.</p>
+  <p class="regle">Comparateur : les barres s’allongent ou rétrécissent depuis l’axe en 420 ms (cubic-bezier(0.65, 0, 0.35, 1)) quand on change de combattant. Balance : l’aiguille rouge glisse jusqu’à la catégorie choisie en 300 ms. Plan de l’Octogone : il se trace à mesure qu’on fait défiler, au rythme exact du défilement. Survol, focus, appui : 120 ms. Animations réduites : aucun déplacement, seulement des fondus.</p>
 
   <script>
     const fitFrames = () => document.querySelectorAll(".cadre").forEach((c) => {

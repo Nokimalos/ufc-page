@@ -1,34 +1,11 @@
 import { useRef, useState, type CSSProperties } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { fighters, roster, type Fighter, type FighterId } from "../data/fighters";
-import { EASE_ENTREE, EASE_SORTIE, useLargeur, useLongueurCss } from "../hooks";
+import { fighters, roster, type FighterId } from "../data/fighters";
+import { pasParCentimetre, verdict } from "../data/comparateur";
+import { EASE_ENTREE, EASE_SORTIE, useLargeur } from "../hooks";
 
 type Cote = "rouge" | "bleu";
 const NBSP = "\u00a0";
-
-const elide = (mot: string): string => (/^[AEIOUÉÈ]/i.test(mot) ? `qu’${mot}` : `que ${mot}`);
-
-/** One plain sentence that says who has the edge, the way a commentator would. */
-export function verdict(r: Fighter, b: Fighter): string {
-  const dt = r.taille - b.taille;
-  const da = r.allonge - b.allonge;
-  const grand = (f: Fighter) => (f.genre === "f" ? "plus grande" : "plus grand");
-  if (dt === 0 && da === 0) return "Mêmes mesures : tout se jouera ailleurs.";
-  if (dt === 0) {
-    const [x, y] = da > 0 ? [r, b] : [b, r];
-    return `Même taille, mais ${x.nom} a ${Math.abs(da)}${NBSP}cm d’allonge de plus ${elide(y.nom)}.`;
-  }
-  if (da === 0) {
-    const [x, y] = dt > 0 ? [r, b] : [b, r];
-    return `Même allonge, mais ${x.nom} est ${grand(x)} ${elide(y.nom)} de ${Math.abs(dt)}${NBSP}cm.`;
-  }
-  if (Math.sign(dt) === Math.sign(da)) {
-    const x = dt > 0 ? r : b;
-    return `${x.nom} a l’avantage partout : ${Math.abs(dt)}${NBSP}cm de taille et ${Math.abs(da)}${NBSP}cm d’allonge en plus.`;
-  }
-  const [x, y] = dt > 0 ? [r, b] : [b, r];
-  return `${x.nom} est ${grand(x)} de ${Math.abs(dt)}${NBSP}cm, mais ${y.nom} a ${Math.abs(da)}${NBSP}cm d’allonge de plus.`;
-}
 
 interface PortraitProps {
   cote: Cote;
@@ -50,10 +27,18 @@ function Portrait({ cote, id, autre, onChange, reduce }: PortraitProps) {
             key={id}
             src={fighter.photo}
             alt=""
+            width={1200}
+            height={1500}
+            loading="lazy"
+            decoding="async"
             draggable={false}
-            initial={reduce ? { opacity: 0 } : { opacity: 0, x: `${s * 8}%` }}
-            animate={{ opacity: 1, x: "0%", transition: { duration: reduce ? 0.2 : 0.42, ease: EASE_ENTREE, delay: 0.05 } }}
-            exit={reduce ? { opacity: 0, transition: { duration: 0.12 } } : { opacity: 0, x: `${s * 8}%`, transition: { duration: 0.18, ease: EASE_SORTIE } }}
+            initial={reduce ? { opacity: 0 } : { opacity: 0, transform: `translateX(${s * 5}%)` }}
+            animate={{ opacity: 1, transform: "translateX(0%)", transition: { duration: reduce ? 0.15 : 0.3, ease: EASE_ENTREE } }}
+            exit={
+              reduce
+                ? { opacity: 0, transition: { duration: 0.1 } }
+                : { opacity: 0, transform: `translateX(${s * 5}%)`, transition: { duration: 0.14, ease: EASE_SORTIE } }
+            }
           />
         </AnimatePresence>
       </div>
@@ -62,7 +47,7 @@ function Portrait({ cote, id, autre, onChange, reduce }: PortraitProps) {
           {cote === "rouge" ? "Coin rouge" : "Coin bleu"}
         </label>
         <div className="selecteur">
-          <select id={selectId} value={id} onChange={(e) => onChange(e.target.value as FighterId)}>
+          <select id={selectId} value={id} onChange={(e) => { const v = roster.find((f) => f === e.target.value); if (v) onChange(v); }}>
             {roster.map((f) => (
               <option key={f} value={f} disabled={f === autre}>
                 {fighters[f].nom}
@@ -85,8 +70,8 @@ interface LigneProps {
   noms: [string, string];
 }
 
-/** Rough width of "+37 cm" at 14px bold: enough to decide whether the label fits past the bar. */
-const LARGEUR_ETIQUETTE = 64;
+/** Width of "+40 cm" at 14 px bold, plus room: whether the label fits past the bar or goes inside it. */
+const LARGEUR_ETIQUETTE = 58;
 
 function LigneReleve({ label, rouge, bleu, signe, demi, graduation, noms }: LigneProps) {
   const ecart = rouge - bleu;
@@ -133,10 +118,11 @@ export function Comparator() {
   const reduce = useReducedMotion() ?? false;
   const releveRef = useRef<HTMLDivElement>(null);
   const largeur = useLargeur(releveRef);
-  const graduation = useLongueurCss(releveRef, "--graduation", largeur);
   const r = fighters[rouge];
   const b = fighters[bleu];
   const demi = largeur / 2;
+  // One step for the three bars and the axis, fixed by the chart's width so the largest gap in the data still fits.
+  const graduation = pasParCentimetre(demi);
 
   const lignes = [
     { label: "Taille", rouge: r.taille, bleu: b.taille, signe: false },
@@ -148,14 +134,11 @@ export function Comparator() {
     <section className="section section--blanc" id="comparateur" aria-labelledby="titre-comparateur">
       <div className="tete">
         <h2 id="titre-comparateur">Mettez deux légendes face à face</h2>
-        <p>
-          Choisissez un combattant par coin. La barre part de l’axe vers celui qui a l’avantage, à raison d’un centimètre par
-          graduation.
-        </p>
+        <p>Choisissez deux combattants. Chaque graduation vaut 1{"\u00a0"}cm.</p>
       </div>
       <div className="comparateur">
         <Portrait cote="rouge" id={rouge} autre={bleu} onChange={setRouge} reduce={reduce} />
-        <div className="releve" ref={releveRef}>
+        <div className="releve" ref={releveRef} style={{ "--graduation": `${graduation}px` } as CSSProperties}>
           <div className="axe" aria-hidden="true" />
           <dl>
           {lignes.map((l) => (

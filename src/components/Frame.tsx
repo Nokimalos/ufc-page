@@ -25,9 +25,10 @@ export function Nav() {
         <a href="#octogone">L’Octogone</a>
         <a href="#categories">Catégories</a>
       </nav>
-      <LienExterne className="btn btn--rouge" href={CALENDRIER}>
-        Calendrier des événements
-      </LienExterne>
+      <a className="btn btn--rouge" href="#comparateur">
+        <span className="libelle-long">Comparer deux combattants</span>
+        <span className="libelle-court">Comparer</span>
+      </a>
     </header>
   );
 }
@@ -37,12 +38,11 @@ export function FinalCall() {
     <section className="section section--rouge" aria-labelledby="titre-appel">
       <div className="appel">
         <h2 className="h2" id="titre-appel">
-          Les mesures sont prises.
-          <br />
-          Il manque le combat.
+          <span className="ligne">Les mesures sont prises.</span>
+          <span className="ligne">Il manque le combat.</span>
         </h2>
         <div className="appel-bas">
-          <p>Prochaines cartes, horaires et billetterie : tout est sur le site officiel de l’UFC.</p>
+          <p>Prochaines cartes, horaires et billetterie : tout est sur le site officiel de l’UFC.</p>
           <div className="appel-actions">
             <LienExterne className="btn btn--blanc" href={CALENDRIER}>
               Voir le calendrier
@@ -63,20 +63,27 @@ export function Footer() {
       <div className="pied-haut">
         <div>
           <Logo className="wordmark" />
+          <nav className="pied-sections" aria-label="Sections, bas de page">
+            <a href="#combats">Combats</a>
+            <a href="#comparateur">Comparateur</a>
+            <a href="#octogone">L’Octogone</a>
+            <a href="#categories">Catégories</a>
+          </nav>
           <p className="pied-mention">
             Concept non officiel, réalisé à titre de démonstration. Sans lien avec l’UFC, Zuffa ou TKO Group Holdings. UFC est une
             marque déposée de Zuffa, LLC.
           </p>
         </div>
         <div className="credits">
-          <h3>Photos, Wikimedia Commons</h3>
+          <h2 className="credits-titre">Photos, Wikimedia Commons</h2>
           <ul>
             {credits.map((c) => (
               <li key={c.sujet}>
                 <a href={c.source} target="_blank" rel="noopener noreferrer">
                   {c.sujet}
-                </a>{" "}
-                : {c.auteur}, {c.licence}
+                </a>
+                {"\u00a0: "}
+                {c.auteur}, {c.licence.replaceAll(" ", "\u00a0")}
               </li>
             ))}
           </ul>

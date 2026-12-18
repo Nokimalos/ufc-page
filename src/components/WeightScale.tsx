@@ -1,7 +1,7 @@
-import { useState } from "react";
+import { useState, type MouseEvent } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { fighters } from "../data/fighters";
 import { divisions, kilos, positionSurBalance, type Division } from "../data/divisions";
+import { useMedia } from "../hooks";
 
 const NBSP = "\u00a0";
 const CHIFFRES = [120, 140, 160, 180, 200, 220, 240, 260];
@@ -27,14 +27,9 @@ function Detail({ division }: { division: Division }) {
         <h3>Parmi celles et ceux qui y ont tenu la ceinture</h3>
         <ul className="champions">
           {division.champions.map((c) => (
-            <li key={c.nom} className={`champion${c.photo ? "" : " champion--sans-photo"}`}>
-              {c.photo && (
-                <span className="champion-photo">
-                  <img src={fighters[c.photo].photo} alt="" />
-                </span>
-              )}
+            <li key={c.nom} className="champion">
               {c.nom}
-              {c.note && <small> {c.note}</small>}
+              {c.note && <small>{c.note}</small>}
             </li>
           ))}
         </ul>
@@ -43,10 +38,39 @@ function Detail({ division }: { division: Division }) {
   );
 }
 
+/** The same width at which styles.css swaps the horizontal scale for the mirrored list. */
+const LISTE_EN_MIROIR = "(max-width: 1100px)";
+
+function DetailAnime({ division }: { division: Division }) {
+  return (
+    <div aria-live="polite">
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.div
+          key={division.id}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1, transition: { duration: 0.18 } }}
+          exit={{ opacity: 0, transition: { duration: 0.1 } }}
+        >
+          <Detail division={division} />
+        </motion.div>
+      </AnimatePresence>
+    </div>
+  );
+}
+
 export function WeightScale() {
   const [choix, setChoix] = useState("h-155");
+  const [auClavier, setAuClavier] = useState(false);
+  // In the mirrored list the detail opens under the chosen row, so choosing never pushes the result off screen.
+  const enMiroir = useMedia(LISTE_EN_MIROIR);
   const division = divisions.find((d) => d.id === choix) ?? divisions[0];
   if (!division) return null;
+
+  // A click with detail 0 comes from the keyboard (Enter or Space): the needle then moves without animating.
+  const choisir = (id: string) => (e: MouseEvent<HTMLButtonElement>) => {
+    setAuClavier(e.detail === 0);
+    setChoix(id);
+  };
 
   const bouton = (d: Division) => (
     <button
@@ -56,7 +80,7 @@ export function WeightScale() {
       style={{ left: `${positionSurBalance(d.limite)}%` }}
       aria-pressed={d.id === choix}
       aria-label={etiquette(d)}
-      onClick={() => setChoix(d.id)}
+      onClick={choisir(d.id)}
     >
       {d.genre === "h" ? (
         <>
@@ -77,12 +101,12 @@ export function WeightScale() {
       <div className="tete">
         <h2 id="titre-categories">Onze catégories, une balance</h2>
         <p>
-          La pesée a lieu la veille du combat. Pour un titre, aucune tolérance : une livre de trop, et la ceinture n’est plus en jeu
+          La pesée a lieu la veille du combat. Pour un titre, aucune tolérance : une livre de trop, et la ceinture n’est plus en jeu
           pour celui qui l’a manquée.
         </p>
       </div>
 
-      <div className="balance">
+      <div className={`balance${auClavier ? " balance--clavier" : ""}`}>
         <span className="balance-legende balance-legende--h">Hommes</span>
         <span className="balance-legende balance-legende--f">Femmes</span>
         <div className="balance-graduations" aria-hidden="true" />
@@ -103,7 +127,7 @@ export function WeightScale() {
         <div className="axe" aria-hidden="true" />
         <div className="miroir-tete" aria-hidden="true">
           <span>Hommes</span>
-          <span />
+          <span className="miroir-unite">lb</span>
           <span>Femmes</span>
         </div>
         {POIDS.map((poids) => {
@@ -112,36 +136,32 @@ export function WeightScale() {
           const active = division.limite === poids;
           const cellule = (d: Division | undefined) =>
             d ? (
-              <button type="button" aria-pressed={d.id === choix} aria-label={etiquette(d)} onClick={() => setChoix(d.id)}>
+              <button type="button" aria-pressed={d.id === choix} aria-label={etiquette(d)} onClick={choisir(d.id)}>
                 {d.nom}
               </button>
             ) : (
               <span />
             );
           return (
-            <div key={poids} className={`miroir-ligne${active ? " miroir-ligne--active" : ""}`}>
-              {cellule(h)}
-              <span className="miroir-poids" aria-hidden="true">
-                {poids}
-              </span>
-              {cellule(f)}
+            <div key={poids}>
+              <div className={`miroir-ligne${active ? " miroir-ligne--active" : ""}`}>
+                {cellule(h)}
+                <span className="miroir-poids" aria-hidden="true">
+                  {poids}
+                </span>
+                {cellule(f)}
+              </div>
+              {enMiroir && active && (
+                <div className="miroir-detail">
+                  <DetailAnime division={division} />
+                </div>
+              )}
             </div>
           );
         })}
       </div>
 
-      <div aria-live="polite">
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.div
-            key={division.id}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1, transition: { duration: 0.18 } }}
-            exit={{ opacity: 0, transition: { duration: 0.1 } }}
-          >
-            <Detail division={division} />
-          </motion.div>
-        </AnimatePresence>
-      </div>
+      {!enMiroir && <DetailAnime division={division} />}
     </section>
   );
 }

@@ -30,8 +30,9 @@ const faits: readonly { label: string; valeur: string; detail?: string }[] = [
 export function Octagon() {
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion() ?? false;
-  // The fence is drawn at the pace of the scroll, and is complete once the plan reaches mid-screen.
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "center center"] });
+  // The fence is drawn at the pace of the scroll and is complete once the section's top passes a third of the
+  // screen, so arriving through the nav link always shows the whole plan.
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "start 35%"] });
   const trace = useTransform(scrollYProgress, [0.15, 1], [0, 1]);
 
   return (
@@ -62,13 +63,13 @@ export function Octagon() {
           </g>
           <rect x={CX - RAYON - 8} y={CY - 8} width="16" height="16" fill="#d20a0a" />
           <rect x={CX + RAYON - 8} y={CY - 8} width="16" height="16" fill="#1446c4" />
-          <text x={CX - RAYON + 16} y={CY + 34} fontSize="17" fontWeight="600">
+          <text className="etiquette" x={CX - RAYON + 72} y={CY + 38} fontWeight="600">
             Coin rouge
           </text>
-          <text x={CX + RAYON - 16} y={CY + 34} fontSize="17" fontWeight="600" textAnchor="end">
+          <text className="etiquette" x={CX + RAYON - 72} y={CY + 38} fontWeight="600" textAnchor="end">
             Coin bleu
           </text>
-          <text x={CX} y={CY - RAYON_REDUIT + 82} fontSize="16" fontWeight="600" textAnchor="middle" fill="#9a9aa0">
+          <text className="etiquette" x={CX} y={CY - RAYON_REDUIT + 82} fontWeight="600" textAnchor="middle" fill="#9a9aa0">
             7,62 m, version réduite
           </text>
           <g stroke="#9a9aa0" strokeWidth="1">
@@ -81,7 +82,7 @@ export function Octagon() {
             <line x1={CX - RAYON - 6} y1="572" x2={CX - RAYON + 6} y2="560" />
             <line x1={CX + RAYON - 6} y1="572" x2={CX + RAYON + 6} y2="560" />
           </g>
-          <text x={CX} y="572" fontSize="18" fontWeight="700" textAnchor="middle">
+          <text className="etiquette" x={CX} y="574" fontWeight="700" textAnchor="middle">
             9,14 m
           </text>
         </svg>
@@ -90,7 +91,7 @@ export function Octagon() {
             Huit côtés, 9,14{NBSP}mètres
           </h2>
           <p className="chapeau">
-            Huit côtés plutôt que quatre : des angles plus ouverts, et un grillage à la place des cordes. Deux coins seulement portent
+            Huit côtés plutôt que quatre : des angles plus ouverts, et un grillage à la place des cordes. Deux coins seulement portent
             une couleur, face à face.
           </p>
           <dl className="faits">

@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type RefObject } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type RefObject } from "react";
 import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform, type Variants } from "motion/react";
 import { fighters, type Fighter } from "../data/fighters";
 import { fights, type Fight } from "../data/fights";
@@ -16,15 +16,18 @@ function variantesCoin(cote: Cote, reduce: boolean): Variants {
       intro: { opacity: 0 },
       entree: { opacity: 0 },
       centre: { opacity: 1 },
-      sortie: { opacity: 0, transition: { duration: 0.15 } },
+      sortie: (instantane: boolean) => ({ opacity: 0, transition: { duration: instantane ? 0 : 0.12 } }),
     };
   }
   const s = sens(cote);
   return {
-    intro: { x: `${s * 45}%`, opacity: 0 },
-    entree: { x: `${s * 12}%`, opacity: 0 },
-    centre: { x: "0%", opacity: 1 },
-    sortie: { x: `${s * 12}%`, opacity: 0, transition: { duration: 0.2, ease: EASE_SORTIE } },
+    intro: { transform: `translateX(${s * 45}%)`, opacity: 0 },
+    entree: (instantane: boolean) => (instantane ? { transform: "translateX(0%)", opacity: 1 } : { transform: `translateX(${s * 5}%)`, opacity: 0 }),
+    centre: { transform: "translateX(0%)", opacity: 1 },
+    sortie: (instantane: boolean) =>
+      instantane
+        ? { opacity: 0, transition: { duration: 0 } }
+        : { transform: `translateX(${s * 5}%)`, opacity: 0, transition: { duration: 0.14, ease: EASE_SORTIE } },
   };
 }
 
@@ -34,9 +37,12 @@ interface CoinProps {
   intro: boolean;
   reduce: boolean;
   maxNom: number;
+  instantane: boolean;
+  onNaturel: (taille: number) => void;
+  decalage: number;
 }
 
-function CoinContenu({ fighter, cote, intro, reduce, maxNom }: CoinProps) {
+function CoinContenu({ fighter, cote, intro, reduce, maxNom, instantane, onNaturel, decalage }: CoinProps) {
   return (
     <motion.div
       className="coin-contenu"
@@ -44,10 +50,11 @@ function CoinContenu({ fighter, cote, intro, reduce, maxNom }: CoinProps) {
       initial={intro ? "intro" : "entree"}
       animate="centre"
       exit="sortie"
-      transition={intro ? { duration: 0.9, delay: 0.3, ease: EASE_ENTREE } : { duration: 0.56, delay: 0.06, ease: EASE_ENTREE }}
+      custom={instantane}
+      transition={intro ? { duration: 0.9, delay: 0.3, ease: EASE_ENTREE } : { duration: instantane ? 0 : 0.3, ease: EASE_ENTREE }}
     >
-      <FitName className="coin-nom" text={fighter.nom.toUpperCase()} max={maxNom} />
-      <img className="coin-photo" src={fighter.photo} alt="" draggable={false} />
+      <FitName className="coin-nom" text={fighter.nom.toUpperCase()} max={maxNom} onNaturel={onNaturel} decalage={decalage} />
+      <img className="coin-photo" src={fighter.photo} alt="" width={1200} height={1500} draggable={false} />
     </motion.div>
   );
 }
@@ -107,7 +114,7 @@ function Fiche({ fight }: { fight: Fight }) {
   );
 }
 
-function Onglets({ index, onChoisir, reduce }: { index: number; onChoisir: (i: number) => void; reduce: boolean }) {
+function Onglets({ index, onChoisir, reduce }: { index: number; onChoisir: (i: number, parClavier: boolean) => void; reduce: boolean }) {
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
 
   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
@@ -116,7 +123,7 @@ function Onglets({ index, onChoisir, reduce }: { index: number; onChoisir: (i: n
     const suivant = cibles[e.key];
     if (suivant === undefined) return;
     e.preventDefault();
-    onChoisir(suivant);
+    onChoisir(suivant, true);
     refs.current[suivant]?.focus();
   };
 
@@ -137,13 +144,14 @@ function Onglets({ index, onChoisir, reduce }: { index: number; onChoisir: (i: n
             aria-selected={actif}
             aria-controls="combat-panneau"
             tabIndex={actif ? 0 : -1}
-            onClick={() => onChoisir(i)}
+            aria-label={`${f.evenement}, ${fighters[f.rouge].nom} contre ${fighters[f.bleu].nom}, ${f.date}`}
+            onClick={() => onChoisir(i, false)}
           >
             {actif && (
               <motion.span
                 layoutId="indicateur-combat"
                 className="onglet-indicateur"
-                transition={{ duration: reduce ? 0 : 0.42, ease: EASE_GLISSE }}
+                transition={{ duration: reduce ? 0 : 0.3, ease: EASE_GLISSE }}
               />
             )}
             <span className="onglet-evenement">{f.evenement}</span>
@@ -185,6 +193,11 @@ function useHauteurNoms(ficheRef: RefObject<HTMLDivElement | null>): number {
   return max;
 }
 
+const VARIANTES_FICHE: Variants = {
+  cache: (instantane: boolean) => ({ opacity: 0, transition: { duration: instantane ? 0 : 0.1 } }),
+  visible: (instantane: boolean) => ({ opacity: 1, transition: { duration: instantane ? 0 : 0.18, delay: instantane ? 0 : 0.06 } }),
+};
+
 export function FaceOff() {
   const [index, setIndex] = useState(0);
   const fight = fights[index] ?? fights[0];
@@ -194,32 +207,59 @@ export function FaceOff() {
   const heroRef = useRef<HTMLElement>(null);
   const ficheRef = useRef<HTMLDivElement>(null);
   const maxNom = useHauteurNoms(ficheRef);
+  const [instantane, setInstantane] = useState(false);
+  // Each name fills its column, but the shorter one may not grow past 1.6 times the longer: "ALDO" stays
+  // a partner of "MCGREGOR" on a phone instead of dwarfing it.
+  const [naturels, setNaturels] = useState<Record<string, number>>({});
+  const noter = useCallback((cle: string, taille: number) => {
+    setNaturels((avant) => (avant[cle] === taille ? avant : { ...avant, [cle]: taille }));
+  }, []);
+  const noterRouge = useCallback((t: number) => noter(`${fights[index]?.id}:rouge`, t), [noter, index]);
+  const noterBleu = useCallback((t: number) => noter(`${fights[index]?.id}:bleu`, t), [noter, index]);
 
   // 1:1 with scroll: as the face-off leaves the screen, the corners step back toward their edges.
   const { scrollYProgress } = useScroll({ target: heroRef, offset: ["start start", "end start"] });
   const reculRouge = useTransform(scrollYProgress, [0, 1], ["0vw", "-9vw"]);
   const reculBleu = useTransform(scrollYProgress, [0, 1], ["0vw", "9vw"]);
 
+  // The other fights' photos load once the browser is idle, so a switch never shows an empty corner.
   useEffect(() => {
-    for (const f of fights) {
-      for (const id of [f.rouge, f.bleu]) {
-        const img = new Image();
-        img.src = fighters[id].photo;
+    const precharger = () => {
+      for (const f of fights) {
+        for (const id of [f.rouge, f.bleu]) {
+          const img = new Image();
+          img.src = fighters[id].photo;
+        }
       }
+    };
+    // Safari has no requestIdleCallback; the DOM typings declare it anyway.
+    if (typeof window.requestIdleCallback === "function") {
+      const id = window.requestIdleCallback(precharger, { timeout: 2500 });
+      return () => window.cancelIdleCallback(id);
     }
+    const t = window.setTimeout(precharger, 1200);
+    return () => window.clearTimeout(t);
   }, []);
 
   if (!fight) return null;
   const introCetteFois = intro && premierAffichage.current;
 
-  const choisir = (i: number) => {
+  const choisir = (i: number, parClavier: boolean) => {
     premierAffichage.current = false;
+    setInstantane(parClavier);
     setIndex(i);
   };
+  const [nr, nb] = [naturels[`${fight.id}:rouge`], naturels[`${fight.id}:bleu`]];
+  const plafondPaire = nr && nb ? 1.6 * Math.min(nr, nb) : maxNom;
+  const plafond = Math.min(maxNom, plafondPaire);
+  // Names are set top-aligned; the smaller one drops by the height difference so both sit on one baseline.
+  const [er, eb] = [Math.min(plafond, nr ?? plafond), Math.min(plafond, nb ?? plafond)];
+  const BASE_DANS_LIGNE = 0.91; // measured: where the baseline sits within a 0.78 line box of these capitals
+  const decalages = { rouge: Math.round((Math.max(er, eb) - er) * BASE_DANS_LIGNE), bleu: Math.round((Math.max(er, eb) - eb) * BASE_DANS_LIGNE) };
 
   return (
     <section ref={heroRef} className="hero" id="combats" aria-labelledby="titre-hero">
-      <div className="scene" role="tabpanel" id="combat-panneau" aria-labelledby={`onglet-${fight.id}`}>
+      <div className="scene" role="tabpanel" id="combat-panneau" aria-labelledby={`onglet-${fight.id}`} tabIndex={0}>
         <div className="plateau">
           {COTES.map((cote) => (
             <motion.div
@@ -227,14 +267,17 @@ export function FaceOff() {
               className={`coin coin--${cote}`}
               style={reduce ? undefined : { x: cote === "rouge" ? reculRouge : reculBleu }}
             >
-              <AnimatePresence initial={intro}>
+              <AnimatePresence initial={intro} custom={instantane}>
                 <CoinContenu
                   key={fight.id}
                   fighter={fighters[cote === "rouge" ? fight.rouge : fight.bleu]}
                   cote={cote}
                   intro={introCetteFois}
                   reduce={reduce}
-                  maxNom={maxNom}
+                  maxNom={plafond}
+                  decalage={decalages[cote]}
+                  instantane={instantane}
+                  onNaturel={cote === "rouge" ? noterRouge : noterBleu}
                 />
               </AnimatePresence>
             </motion.div>
@@ -255,12 +298,15 @@ export function FaceOff() {
           animate={{ opacity: 1 }}
           transition={{ duration: 0.35, delay: 0.85 }}
         >
-          <AnimatePresence mode="wait" initial={false}>
+          {/* An exiting element keeps its last props: the keyboard flag reaches it through `custom`. */}
+          <AnimatePresence mode="wait" initial={false} custom={instantane}>
             <motion.div
               key={fight.id}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1, transition: { duration: 0.2, delay: 0.08 } }}
-              exit={{ opacity: 0, transition: { duration: 0.12 } }}
+              custom={instantane}
+              variants={VARIANTES_FICHE}
+              initial="cache"
+              animate="visible"
+              exit="cache"
             >
               <Fiche fight={fight} />
             </motion.div>

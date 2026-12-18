@@ -27,14 +27,15 @@ export function useLargeur(ref: RefObject<HTMLElement | null>): number {
   return largeur;
 }
 
-/** Reads a pixel length custom property, so JS geometry follows the CSS breakpoints. */
-export function useLongueurCss(ref: RefObject<HTMLElement | null>, nom: string, largeur: number): number {
-  const [valeur, setValeur] = useState(8);
+/** Follows a media query, so a component can move content where a narrow layout needs it. */
+export function useMedia(requete: string): boolean {
+  const [vrai, setVrai] = useState(() => typeof window !== "undefined" && window.matchMedia(requete).matches);
   useLayoutEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const lu = parseFloat(getComputedStyle(el).getPropertyValue(nom));
-    if (Number.isFinite(lu)) setValeur(lu);
-  }, [ref, nom, largeur]);
-  return valeur;
+    const mq = window.matchMedia(requete);
+    const maj = () => setVrai(mq.matches);
+    maj();
+    mq.addEventListener("change", maj);
+    return () => mq.removeEventListener("change", maj);
+  }, [requete]);
+  return vrai;
 }
